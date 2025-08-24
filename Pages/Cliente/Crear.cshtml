@@ -1,0 +1,26 @@
+﻿@page
+@model ProbandoEF.Pages.Cliente.CrearModel
+@{
+    ViewData["Title"] = "Crear clientes";
+}
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <a asp-page="Index">Volver</a>
+    <form id="formCrear" method="post">
+        <div style="display:flex; flex-direction:column;">
+            <label>Nombre</label>
+            <input asp-for="Nom" class="form-control" />
+            <span asp-validation-for="Nom" class="text-danger"></span>
+
+        </div>
+        <input id="Submit1" type="submit" asp-page-handler="CrearNuevoCli" value="Crear" />
+    </form>
+    <label id="rs" @Model.resultado></label>
+    <script src="~/js/ClienteCrudCrear.js"></script>
+</body>
+</html>

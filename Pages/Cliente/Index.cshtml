@@ -1,0 +1,45 @@
+﻿@page
+@model ProbandoEF.Pages.Cliente.IndexModel
+@{
+    ViewData["Title"] = "listar Clientes";
+}
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <a asp-page="Crear">Crear</a>
+    <p><a asp-page="/Producto/Index">Productos</a></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cli in Model.listaCliente)
+            {
+                <tr>
+                    <td>@cli.Id</td>
+                    <td>@cli.Nombre</td>
+                    <td><a asp-page="Editar" asp-route-Id="@cli.Id">Editar</a></td>
+                    <td>
+                        <form class="forEliminar" method="post" asp-page-handler="Borrar" asp-route-id="@cli.Id">
+                            <button id="Submit1" type="submit" onclick="return confirm('¿Estás seguro de que deseas eliminar este cliente?')">Eliminar</button>
+
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <label id="Resultado">@Model.TempData["Mensaje"]</label>
+    <script src="~/js/ClienteCrudEliminar.js"></script>
+</body>
+</html>
+

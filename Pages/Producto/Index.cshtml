@@ -1,0 +1,55 @@
+﻿@page
+@model ProbandoEF.Pages.Producto.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto[0].Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto[0].Precio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto[0].Cliente)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Producto)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Precio)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cliente.Nombre)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+
+                    <form method="post" asp-page-handler="Borrar" asp-route-id="@item.Id">
+                        <input id="Submit1" type="submit" value="Borrar" />
+                    </form>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+    
+</table>
+<label>@Model.TempData["Mensaje"]</label>

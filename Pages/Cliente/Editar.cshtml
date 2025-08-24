@@ -1,0 +1,70 @@
+﻿@page
+@model ProbandoEF.Pages.Cliente.EditarModel
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <form method="post" id="formEditCli">
+        <input asp-for="cli.Id" type="hidden" />
+        <label>Nuevo nombre del cliente</label>
+        <input id="Text1" type="text" asp-for="cli.Nombre" />
+        <input id="Submit1" type="submit" value="submit" />
+    </form>
+    <label id="resEdit" @Model.resultado></label>
+
+    <script src="~/js/ClienteCrud.js"></script>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.listaProducto[0].Id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.listaProducto[0].Nombre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.listaProducto[0].Precio)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.listaProducto != null)
+            {
+                @foreach (var item in Model.listaProducto)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(ModelItem => item.Id)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(ModelItem => item.Nombre)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(Modelitem => item.Precio)
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+    <form method="post" asp-page-handler="Borrarproductos" asp-route-Id="@Model.IdCli">
+        <input id="Button1" type="submit" value="borrar" />
+    </form>
+    @if (TempData["Mensaje"] != null)
+    {
+        <label>@Model.TempData["Mensaje"]</label>
+    }
+    else
+    {
+        <label>@Model.IdCli</label>
+    }
+</body>
+</html>
